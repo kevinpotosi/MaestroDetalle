@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MaestroDetalle.Models"
+             x:Class="MaestroDetalle.PedidosPage"
+             Title="Pedidos (Detalle)">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16" RowSpacing="12">
+
+        <!-- Encabezado con los datos del maestro -->
+        <VerticalStackLayout Grid.Row="0">
+            <Label x:Name="LblCliente" FontSize="20" FontAttributes="Bold" />
+            <Label x:Name="LblTelefono" FontSize="14" TextColor="Gray" />
+        </VerticalStackLayout>
+
+        <!-- Formulario del detalle -->
+        <Border Grid.Row="1" Padding="12" Stroke="#CCCCCC" StrokeShape="RoundRectangle 10">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Agregar pedido" FontSize="18" FontAttributes="Bold" />
+                <Entry x:Name="EntProducto" Placeholder="Producto" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Entry Grid.Column="0" x:Name="EntCantidad" Placeholder="Cantidad" Keyboard="Numeric" />
+                    <Entry Grid.Column="1" x:Name="EntPrecio" Placeholder="Precio unitario" Keyboard="Numeric" />
+                </Grid>
+                <Button Text="Agregar pedido" Clicked="OnAgregarPedido" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Lista del detalle -->
+        <CollectionView Grid.Row="2"
+                        x:Name="ListaPedidos"
+                        EmptyView="Este cliente no tiene pedidos">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Pedido">
+                    <Border Margin="0,4" Padding="12" Stroke="#DDDDDD" StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Producto}" FontSize="17" FontAttributes="Bold" />
+                                <Label FontSize="14">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Cantidad}" />
+                                            <Span Text=" x $ " />
+                                            <Span Text="{Binding PrecioUnitario, StringFormat='{0:N2}'}" />
+                                            <Span Text="  =  $ " />
+                                            <Span Text="{Binding Subtotal, StringFormat='{0:N2}'}" FontAttributes="Bold" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy HH:mm}'}"
+                                       FontSize="12" TextColor="Gray" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Eliminar" Padding="10,0"
+                                    BackgroundColor="#D32F2F" VerticalOptions="Center"
+                                    Clicked="OnEliminarPedido" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Total del maestro -->
+        <Label Grid.Row="3" x:Name="LblTotal" FontSize="20" FontAttributes="Bold"
+               HorizontalTextAlignment="End" />
+    </Grid>
+</ContentPage>

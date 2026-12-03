@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MaestroDetalle.Models"
+             x:Class="MaestroDetalle.MainPage"
+             Title="Clientes (Maestro)">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+
+        <!-- Formulario del maestro -->
+        <Border Grid.Row="0" Padding="12" Stroke="#CCCCCC" StrokeShape="RoundRectangle 10">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Registrar cliente" FontSize="18" FontAttributes="Bold" />
+                <Entry x:Name="EntNombre" Placeholder="Nombre del cliente" />
+                <Entry x:Name="EntTelefono" Placeholder="Teléfono" Keyboard="Telephone" />
+                <HorizontalStackLayout Spacing="8">
+                    <Button x:Name="BtnGuardar" Text="Guardar cliente" Clicked="OnGuardarCliente" />
+                    <Button x:Name="BtnCancelar" Text="Cancelar" IsVisible="False"
+                            BackgroundColor="Gray" Clicked="OnCancelar" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Grid.Row="1" Text="Toca un cliente para ver y agregar sus pedidos"
+               FontAttributes="Italic" TextColor="Gray" />
+
+        <!-- Lista del maestro -->
+        <CollectionView Grid.Row="2"
+                        x:Name="ListaClientes"
+                        SelectionMode="Single"
+                        SelectionChanged="OnClienteSeleccionado"
+                        EmptyView="No hay clientes registrados">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Cliente">
+                    <Border Margin="0,4" Padding="12" Stroke="#DDDDDD" StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label Text="{Binding Nombre}" FontSize="17" FontAttributes="Bold" />
+                                <Label Text="{Binding Telefono}" FontSize="14" TextColor="Gray" />
+                                <Label Text="{Binding TotalPedidos, StringFormat='{0} pedido(s)'}"
+                                       FontSize="13" TextColor="#512BD4" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" Text="Editar" Padding="10,0"
+                                    VerticalOptions="Center" Clicked="OnEditarCliente" />
+                            <Button Grid.Column="2" Text="Eliminar" Padding="10,0"
+                                    BackgroundColor="#D32F2F" VerticalOptions="Center"
+                                    Clicked="OnEliminarCliente" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
